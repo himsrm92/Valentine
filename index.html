@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine</title>
+    <style>
+      :root {
+        --bg1: #ffe6f0;
+        --bg2: #ffd6e7;
+        --card: #ffffffcc;
+        --text: #7a1145;
+        --yes: #ff4d8d;
+        --yes-hover: #e83a7b;
+        --no: #7c7c9a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at top right, var(--bg1), var(--bg2));
+        overflow: hidden;
+      }
+
+      .card {
+        width: min(92vw, 560px);
+        min-height: 300px;
+        padding: 2rem;
+        border-radius: 24px;
+        background: var(--card);
+        box-shadow: 0 20px 60px rgba(122, 17, 69, 0.2);
+        text-align: center;
+        position: relative;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--text);
+        font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      }
+
+      p {
+        margin-top: 0.6rem;
+        margin-bottom: 2rem;
+        color: #93305f;
+      }
+
+      .actions {
+        position: relative;
+        width: 100%;
+        height: 140px;
+      }
+
+      button {
+        border: none;
+        color: #fff;
+        border-radius: 999px;
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 150ms ease, background-color 150ms ease;
+      }
+
+      button:active {
+        transform: scale(0.96);
+      }
+
+      #yesBtn {
+        background: var(--yes);
+        position: absolute;
+        left: calc(50% - 110px);
+        top: 40px;
+      }
+
+      #yesBtn:hover {
+        background: var(--yes-hover);
+      }
+
+      #noBtn {
+        background: var(--no);
+        position: absolute;
+        left: calc(50% + 25px);
+        top: 40px;
+      }
+
+      .message {
+        margin-top: 1.2rem;
+        min-height: 2rem;
+        color: #9c1554;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Astha, will you be my Valentine? 💌</h1>
+      <p>Choose wisely 😄</p>
+
+      <div class="actions" id="playArea">
+        <button id="yesBtn" type="button">Yes</button>
+        <button id="noBtn" type="button">No</button>
+      </div>
+
+      <div id="message" class="message" aria-live="polite"></div>
+    </main>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const playArea = document.getElementById("playArea");
+      const message = document.getElementById("message");
+
+      function getRandomOffset(maxStep) {
+        const sign = Math.random() > 0.5 ? 1 : -1;
+        return sign * (Math.random() * maxStep + 30);
+      }
+
+      function moveNoButton() {
+        const areaRect = playArea.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+
+        const currentLeft = noBtn.offsetLeft;
+        const currentTop = noBtn.offsetTop;
+
+        const nextLeft = currentLeft + getRandomOffset(120);
+        const nextTop = currentTop + getRandomOffset(60);
+
+        const maxLeft = areaRect.width - btnRect.width;
+        const maxTop = areaRect.height - btnRect.height;
+
+        const clampedLeft = Math.max(0, Math.min(nextLeft, maxLeft));
+        const clampedTop = Math.max(0, Math.min(nextTop, maxTop));
+
+        noBtn.style.left = `${clampedLeft}px`;
+        noBtn.style.top = `${clampedTop}px`;
+      }
+
+      noBtn.addEventListener("mouseenter", moveNoButton);
+      noBtn.addEventListener("touchstart", (event) => {
+        event.preventDefault();
+        moveNoButton();
+      });
+
+      yesBtn.addEventListener("click", () => {
+        message.textContent = "Yay! Astha said Yes! ❤️";
+      });
+    </script>
+  </body>
+</html>
